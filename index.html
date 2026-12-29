@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก | อิ่มอร่อย สั่งอาหารออนไลน์</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">🍜 อิ่มอร่อย</a>
+        <nav class="main-nav" aria-label="เมนูหลัก">
+            <a class="nav-link active" href="index.html" aria-current="page">หน้าหลัก</a>
+            <a class="nav-link" href="order.html">สั่งซื้ออาหาร</a>
+            <a class="nav-link" href="help.html">ช่วยเหลือ &amp; ติดต่อ</a>
+        </nav>
+        <a class="cart-link" href="order.html#cart">ตะกร้า <span id="cart-count">0</span></a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">อร่อยง่าย ๆ ในทุกวัน</p>
+                <h1>อาหารจานโปรด<br>โปรแรง ลดคุ้มทุกมื้อ</h1>
+                <p>รวมส่วนลดพิเศษ โปรโมชั่นสุดคุ้ม และเมนูแนะนำขายดี พร้อมส่งตรงความอร่อยถึงมือคุณ</p>
+                <div class="hero-actions">
+                    <a class="primary-btn" href="order.html">ไปหน้าสั่งซื้อ</a>
+                    <a class="secondary-btn" href="#promotions">ดูส่วนลดและโปรโมชั่น</a>
+                </div>
+                <div class="hero-badges">
+                    <span class="hero-badge">🔥 ลดสูงสุด 19%</span>
+                    <span class="hero-badge">🎟️ โค้ดส่วนลด 3 ต่อ</span>
+                    <span class="hero-badge">🗂️ เชื่อมครบ 5 ตารางข้อมูล</span>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">🍱</div>
+        </section>
+
+        <section id="promotions" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOUNTS &amp; PROMOTIONS</p>
+                    <h2>ส่วนลดและโปรโมชั่นพิเศษ</h2>
+                    <p class="section-sub">กดเลือกโค้ดที่ต้องการ แล้วไปใช้ส่วนลดได้ที่หน้าสั่งซื้อ</p>
+                </div>
+                <a class="text-link" href="order.html#cart">ไปกรอกโค้ดที่ตะกร้า →</a>
+            </div>
+
+            <div class="promo-grid">
+                <article class="promo-card featured">
+                    <span class="promo-tag">โปรยอดนิยม</span>
+                    <h3>ลด 10% ทั้งออเดอร์</h3>
+                    <p>คุ้มสุดเมื่อสั่งครบ ฿100 ลดสูงสุด ฿50 ใช้ได้กับทุกเมนูในร้าน</p>
+                    <span class="promo-condition">เงื่อนไข: ยอดสั่งซื้อขั้นต่ำ ฿100</span>
+                    <div class="promo-footer">
+                        <span class="code-chip">AROY10</span>
+                        <button class="promo-btn" type="button" onclick="usePromoFromHome('AROY10')">ใช้โค้ดนี้</button>
+                    </div>
+                </article>
+
+                <article class="promo-card">
+                    <span class="promo-tag">สั่งเยอะยิ่งคุ้ม</span>
+                    <h3>ลดทันที ฿30</h3>
+                    <p>สั่งกินกับเพื่อนหรือครอบครัวครบ ฿150 รับส่วนลดทันทีไม่ต้องลุ้น</p>
+                    <span class="promo-condition">เงื่อนไข: ยอดสั่งซื้อขั้นต่ำ ฿150</span>
+                    <div class="promo-footer">
+                        <span class="code-chip">FREE30</span>
+                        <button class="promo-btn" type="button" onclick="usePromoFromHome('FREE30')">ใช้โค้ดนี้</button>
+                    </div>
+                </article>
+
+                <article class="promo-card">
+                    <span class="promo-tag">เซตอิ่มคู่</span>
+                    <h3>อาหาร + เครื่องดื่ม ลด ฿20</h3>
+                    <p>จับคู่มื้ออร่อยกับเครื่องดื่มเย็นชื่นใจ ครบ ฿80 ลดทันที ฿20</p>
+                    <span class="promo-condition">เงื่อนไข: มีอาหารและเครื่องดื่มอย่างละ 1+</span>
+                    <div class="promo-footer">
+                        <span class="code-chip">COMBO20</span>
+                        <button class="promo-btn" type="button"
+                            onclick="usePromoFromHome('COMBO20')">ใช้โค้ดนี้</button>
+                    </div>
+                </article>
+            </div>
+
+            <div class="shipping-strip">
+                <span><strong>💡 การคำนวณส่วนลด:</strong> โค้ดส่วนลดจะนำไปหักออกจากยอดรวมสุทธิ
+                    (<code>Orders.TotalAmount</code>)
+                    โดยอัตโนมัติในหน้าสั่งซื้อ</span>
+                <a class="text-link" href="order.html">ไปหน้าสั่งซื้อ →</a>
+            </div>
+        </section>
+
+        <section id="recommended" class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">RECOMMENDED MENU</p>
+                    <h2>เมนูแนะนำประจำวัน</h2>
+                    <p class="section-sub">เมนูขายดีและเมนูราคาลดพิเศษ กดเพิ่มลงตะกร้าได้ทันที</p>
+                </div>
+                <a class="secondary-btn" href="order.html#menu">ดูเมนูทั้งหมด (6 เมนู) →</a>
+            </div>
+            <div id="recommended-list" class="menu-grid"></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">QUICK GUIDE</p>
+                    <h2>สั่งง่ายใน 3 ขั้นตอน</h2>
+                </div>
+                <a class="text-link" href="help.html">ดูคู่มือและคำถามที่พบบ่อย →</a>
+            </div>
+            <div class="steps">
+                <div class="step-card">
+                    <b>1</b>
+                    <strong>เลือกโปร &amp; เมนู</strong>
+                    <p>กดเลือกโค้ดส่วนลดและเพิ่มเมนูแนะนำที่ชอบลงตะกร้า</p>
+                </div>
+                <div class="step-card">
+                    <b>2</b>
+                    <strong>ตรวจตะกร้าที่หน้าสั่งซื้อ</strong>
+                    <p>ปรับจำนวนอาหาร ตรวจสอบส่วนลด และกรอกข้อมูลลูกค้า (<code>Customer</code>)</p>
+                </div>
+                <div class="step-card">
+                    <b>3</b>
+                    <strong>ยืนยันคำสั่งซื้อ</strong>
+                    <p>บันทึกข้อมูลลง <code>Customer</code>, <code>Orders</code> และ <code>OrderDetail</code> ทันที</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <span>© 2026 อิ่มอร่อย | Mini Project ระบบสั่งอาหารออนไลน์</span>
+            <div class="footer-links">
+                <a href="index.html">หน้าหลัก</a>
+                <a href="order.html">สั่งซื้ออาหาร</a>
+                <a href="help.html">ช่วยเหลือ &amp; ติดต่อ</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
